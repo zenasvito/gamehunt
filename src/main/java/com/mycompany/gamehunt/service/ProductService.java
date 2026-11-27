@@ -7,17 +7,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Logika bisnis stok/inventaris.
- * @Transactional: setiap method berjalan dalam satu transaksi yang dikelola Spring
- * (commit otomatis jika sukses, rollback otomatis jika terjadi exception).
- */
 @Transactional
 public class ProductService {
 
     private ProductDAO productDAO;
 
-    // Setter Injection: ProductDAO disuntikkan Spring (lihat applicationContext.xml)
     public void setProductDAO(ProductDAO productDAO) {
         this.productDAO = productDAO;
     }

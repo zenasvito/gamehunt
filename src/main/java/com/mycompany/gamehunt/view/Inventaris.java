@@ -9,9 +9,8 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.math.BigDecimal;
 
-/** Tampilan Manajemen Inventaris (CRUD produk). */
 public class Inventaris extends JPanel {
-    private final ProductService service = AppContext.productService();   // bean dari Spring
+    private final ProductService service = AppContext.productService();   
     private final DefaultTableModel model = new DefaultTableModel(
             new String[]{"ID", "Nama Game", "Platform", "Harga", "Stok"}, 0) {
         @Override public boolean isCellEditable(int r, int c) { return false; }
@@ -33,7 +32,7 @@ public class Inventaris extends JPanel {
                 del = new JButton("Hapus"), clr = new JButton("Bersih");
         form.add(add); form.add(upd); form.add(del); form.add(clr);
         add(form, BorderLayout.SOUTH);
-        form.setVisible(canEdit);          // kasir: hanya lihat daftar produk
+        form.setVisible(canEdit);          
 
         table.getSelectionModel().addListSelectionListener(e -> {
             int r = table.getSelectedRow();

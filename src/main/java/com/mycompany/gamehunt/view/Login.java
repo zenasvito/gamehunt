@@ -6,7 +6,6 @@ import com.mycompany.gamehunt.model.User;
 import javax.swing.*;
 import java.awt.*;
 
-/** Form Login & Register. */
 public class Login extends JFrame {
     private final UserController controller = new UserController();
     private final JTextField txtUser = new JTextField(15);
@@ -22,8 +21,6 @@ public class Login extends JFrame {
         JButton btnReg = new JButton("Register");
         p.add(btnLogin); p.add(btnReg);
         add(p);
-        add(new JLabel("Admin: admin / admin123   |   Kasir: kasir / kasir123", SwingConstants.CENTER),
-                BorderLayout.SOUTH);
         btnLogin.addActionListener(e -> doLogin());
         btnReg.addActionListener(e -> doRegister());
         getRootPane().setDefaultButton(btnLogin);
